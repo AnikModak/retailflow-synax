@@ -4,11 +4,6 @@
   "installCommand": "npm install",
   "framework": "nextjs",
   "regions": ["iad1"],
-  
-      "memory": 1024,
-      "maxDuration": 60
-    }
-  
   "env": {
     "NEXT_PUBLIC_APP_NAME": "RetailFlow",
     "NEXT_PUBLIC_DEFAULT_THEME": "light"
@@ -43,4 +38,4 @@
       "permanent": false
     }
   ]
-
+}
