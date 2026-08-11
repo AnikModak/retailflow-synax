@@ -1,0 +1,197 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply scroll-smooth;
+  }
+
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply font-sans antialiased;
+    font-feature-settings: "rlig" 1 "calt" 1;
+  }
+
+  /* Scrollbar Styling */
+  ::-webkit-scrollbar {
+    @apply w-2 h-2;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-neutral-300 dark:bg-neutral-700 rounded-full hover:bg-neutral-400 dark:hover:bg-neutral-600 transition-colors;
+  }
+
+  /* Selection */
+  ::selection {
+    @apply bg-primary-500 text-white;
+  }
+
+  ::-moz-selection {
+    @apply bg-primary-500 text-white;
+  }
+}
+
+@layer components {
+  /* Typography */
+  .h1 {
+    @apply text-5xl font-bold tracking-tight;
+  }
+
+  .h2 {
+    @apply text-4xl font-bold tracking-tight;
+  }
+
+  .h3 {
+    @apply text-3xl font-bold tracking-tight;
+  }
+
+  .h4 {
+    @apply text-2xl font-bold;
+  }
+
+  .h5 {
+    @apply text-xl font-bold;
+  }
+
+  .h6 {
+    @apply text-lg font-bold;
+  }
+
+  .body-lg {
+    @apply text-lg leading-7;
+  }
+
+  .body-md {
+    @apply text-base leading-6;
+  }
+
+  .body-sm {
+    @apply text-sm leading-5;
+  }
+
+  .label {
+    @apply text-sm font-medium leading-5;
+  }
+
+  .caption {
+    @apply text-xs leading-4 text-neutral-600 dark:text-neutral-400;
+  }
+
+  /* Buttons Base */
+  .btn-base {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-primary {
+    @apply btn-base bg-primary-600 hover:bg-primary-700 text-white shadow-md hover:shadow-lg active:shadow-md focus-visible:ring-primary-500;
+  }
+
+  .btn-secondary {
+    @apply btn-base bg-neutral-200 dark:bg-neutral-800 hover:bg-neutral-300 dark:hover:bg-neutral-700 text-neutral-900 dark:text-neutral-50 focus-visible:ring-neutral-400;
+  }
+
+  .btn-tertiary {
+    @apply btn-base text-primary-600 dark:text-primary-400 hover:bg-primary-50 dark:hover:bg-primary-950/20 focus-visible:ring-primary-500;
+  }
+
+  .btn-danger {
+    @apply btn-base bg-red-600 hover:bg-red-700 text-white focus-visible:ring-red-500;
+  }
+
+  /* Cards */
+  .card {
+    @apply bg-white dark:bg-neutral-900 rounded-xl shadow-sm hover:shadow-md transition-shadow duration-200 border border-neutral-200 dark:border-neutral-800;
+  }
+
+  .card-elevated {
+    @apply bg-white dark:bg-neutral-900 rounded-xl shadow-premium border border-neutral-200 dark:border-neutral-800;
+  }
+
+  /* Input Base */
+  .input-base {
+    @apply w-full px-3 py-2 rounded-lg border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 text-neutral-900 dark:text-neutral-50 placeholder-neutral-500 dark:placeholder-neutral-400 transition-colors focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  /* Badge */
+  .badge {
+    @apply inline-flex items-center gap-1 px-2 py-1 rounded-full text-xs font-medium;
+  }
+
+  .badge-success {
+    @apply bg-green-100 dark:bg-green-950 text-green-700 dark:text-green-400;
+  }
+
+  .badge-warning {
+    @apply bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-400;
+  }
+
+  .badge-danger {
+    @apply bg-red-100 dark:bg-red-950 text-red-700 dark:text-red-400;
+  }
+
+  .badge-info {
+    @apply bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-400;
+  }
+
+  /* Skeleton Loading */
+  .skeleton {
+    @apply relative overflow-hidden bg-neutral-200 dark:bg-neutral-800;
+    background: linear-gradient(
+      90deg,
+      currentColor 25%,
+      rgba(current color, 0.2) 50%,
+      currentColor 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite;
+  }
+
+  /* Transitions */
+  .transition-smooth {
+    @apply transition-all duration-200 ease-in-out;
+  }
+
+  /* Accessibility */
+  .sr-only {
+    @apply absolute w-px h-px p-0 -m-px overflow-hidden whitespace-nowrap border-0;
+    clip: rect(0, 0, 0, 0);
+    clip-path: inset(50%);
+  }
+
+  /* Focus Ring */
+  .focus-ring {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-500;
+  }
+}
+
+/* Animations */
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+/* Utility Classes */
+.prose {
+  @apply max-w-none;
+}
+
+/* Dark mode smooth transitions */
+html {
+  color-scheme: light dark;
+}
+
+html.dark {
+  color-scheme: dark;
+}
